@@ -1819,6 +1819,27 @@
         "url": "https://github.com/portainer/templates",
         "stackfile": "edge/sorba-sde/docker-compose.yml"
       }
+    },
+    {
+      "id": 72,
+      "type": 3,
+      "title": "Frameleaf",
+      "description": "Self-hosted photo and video library with face recognition, smart search and native apps. In beta.",
+      "note": "Set a <b>database password</b> before you deploy (letters and digits only, e.g. <code>openssl rand -hex 32</code>). Then open port 2283 and create the admin account in the browser: there are no default credentials and the first person to finish setup becomes the admin. Needs 6 GB RAM and 2 CPU cores. Docs: <a href=\"https://frameleaf.app/docs/start/other-install-methods/#portainer\" target=\"_blank\">frameleaf.app/docs</a>",
+      "categories": ["media"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/Frameleaf/portainer/main/frameleaf.png",
+      "repository": {
+        "url": "https://github.com/Frameleaf/portainer",
+        "stackfile": "stacks/frameleaf.yml"
+      },
+      "env": [
+        { "name": "DB_PASSWORD", "label": "Database password (required)", "description": "Letters and digits only. Keep it the same when you redeploy." },
+        { "name": "UPLOAD_LOCATION", "label": "Library location", "default": "frameleaf-library", "description": "A Docker volume name, or an absolute host path such as /srv/photos" },
+        { "name": "TZ", "label": "Timezone", "default": "Etc/UTC", "description": "TZ with format \"America/New_York\"" },
+        { "name": "FRAMELEAF_HOST_PORT", "label": "Host port for the web UI", "default": "2283" },
+        { "name": "FRAMELEAF_VERSION", "label": "Frameleaf version (image tag)", "default": "latest", "description": "latest follows stable releases" }
+      ]
     }
   ]
 }
