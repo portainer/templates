@@ -1819,6 +1819,40 @@
         "url": "https://github.com/portainer/templates",
         "stackfile": "edge/sorba-sde/docker-compose.yml"
       }
+    },
+    {
+      "id": 73,
+      "type": 3,
+      "title": "Nightingale (n9e)",
+      "description": "Open-Source Alerting for Your Existing Stack. Manage alert rules across Prometheus, VictoriaMetrics, Elasticsearch and ClickHouse, and route alerts to Slack or PagerDuty.",
+      "note": "Set the initial root password before deploying. Open the web UI on the configured port and sign in as <code>root</code>. Keep the data volume when upgrading.",
+      "categories": [
+        "Monitoring"
+      ],
+      "platform": "linux",
+      "logo": "https://n9e.io/img/favicon.png",
+      "repository": {
+        "url": "https://github.com/portainer/templates",
+        "stackfile": "stacks/nightingale/docker-compose.yml"
+      },
+      "env": [
+        {
+          "name": "N9E_INITIAL_PASSWORD",
+          "label": "Initial root password",
+          "description": "Use at least 16 characters. This setting applies only to a new database."
+        },
+        {
+          "name": "WEB_PORT",
+          "label": "Web port",
+          "description": "The host port for the web UI. The default is 17000.",
+          "default": "17000"
+        },
+        {
+          "name": "N9E_SITE_URL",
+          "label": "Public site URL",
+          "description": "Set the URL that recipients should open from alert notifications."
+        }
+      ]
     }
   ]
 }
