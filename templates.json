@@ -1819,6 +1819,52 @@
         "url": "https://github.com/portainer/templates",
         "stackfile": "edge/sorba-sde/docker-compose.yml"
       }
+    },
+    {
+      "id": 74,
+      "type": 3,
+      "title": "Heym Core",
+      "description": "Build visual AI agent workflows, connect models and tools, and inspect each run. Heym Core is free and source-available.",
+      "note": "Deploys Heym Core and PostgreSQL with pgvector. Heym listens on the Docker host's loopback interface. For remote access, use an HTTPS reverse proxy on that host and set the public URL below.<br><br>After deployment, open a shell in the <code>heym</code> container and run <code>cd /app/backend &amp;&amp; .venv/bin/python -m app.bootstrap_admin &quot;$HEYM_ADMIN_EMAILS&quot;</code> to set the first administrator password. Public registration is disabled. Tools that require a Docker sandbox are unavailable because the Docker socket is not mounted. See the <a href=\"https://heym.run/docs/getting-started/running-and-deployment\">deployment guide</a>.",
+      "categories": [
+        "AI",
+        "Automation"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/heymrun/heym/v0.0.188/docs/readme-assets/logo.svg",
+      "repository": {
+        "url": "https://github.com/heymrun/heym",
+        "stackfile": "deploy/docker/compose.yaml"
+      },
+      "env": [
+        {
+          "name": "HEYM_ADMIN_EMAILS",
+          "label": "Administrator email (required)",
+          "description": "Enter one email address for the first administrator."
+        },
+        {
+          "name": "POSTGRES_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Use a unique random password for PostgreSQL. This field is visible in the stack configuration."
+        },
+        {
+          "name": "HEYM_PORT",
+          "label": "Local port",
+          "default": "4017",
+          "description": "Use an available port on 127.0.0.1 on the Docker host."
+        },
+        {
+          "name": "FRONTEND_URL",
+          "label": "Public URL",
+          "description": "Enter the exact HTTPS origin without a trailing slash. Leave blank for local access at http://localhost on the chosen port."
+        },
+        {
+          "name": "HEYM_IMAGE",
+          "label": "Heym image",
+          "default": "ghcr.io/heymrun/heym:0.0.188",
+          "preset": true
+        }
+      ]
     }
   ]
 }
