@@ -1831,7 +1831,7 @@
         "Automation"
       ],
       "platform": "linux",
-      "logo": "https://raw.githubusercontent.com/heymrun/heym/v0.0.188/docs/readme-assets/logo.svg",
+      "logo": "https://raw.githubusercontent.com/heymrun/heym/main/docs/readme-assets/logo.svg",
       "repository": {
         "url": "https://github.com/heymrun/heym",
         "stackfile": "deploy/docker/compose.yaml"
@@ -1861,7 +1861,7 @@
         {
           "name": "HEYM_IMAGE",
           "label": "Heym image",
-          "default": "ghcr.io/heymrun/heym:0.0.188",
+          "default": "ghcr.io/heymrun/heym:latest",
           "preset": true
         }
       ]
