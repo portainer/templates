@@ -1819,6 +1819,61 @@
         "url": "https://github.com/portainer/templates",
         "stackfile": "edge/sorba-sde/docker-compose.yml"
       }
+    },
+    {
+      "id": 75,
+      "type": 1,
+      "title": "Dory",
+      "description": "Web-based database client for browsing schemas, writing SQL and exploring query results across multiple databases.",
+      "categories": ["database", "development"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/dorylab/dory/v0.44.0/public/app.png",
+      "image": "dorylab/dory:v0.44.0",
+      "restart_policy": "unless-stopped",
+      "ports": ["3000:3000/tcp"],
+      "volumes": [
+        {
+          "container": "/app/localdata"
+        }
+      ],
+      "env": [
+        {
+          "name": "BETTER_AUTH_URL",
+          "label": "Public URL",
+          "description": "Enter the exact browser origin, including the scheme and any nonstandard port, e.g. https://dory.example.com or http://192.168.1.10:3000. Omit the trailing slash."
+        },
+        {
+          "name": "BETTER_AUTH_SECRET",
+          "label": "Authentication secret",
+          "description": "Generate a unique secret with openssl rand -hex 32 and paste the output here."
+        },
+        {
+          "name": "DS_SECRET_KEY",
+          "label": "Connection encryption key",
+          "description": "Generate a separate key with openssl rand -base64 32 and paste the output here. Keep this key to decrypt saved connections."
+        },
+        {
+          "name": "NEXT_PUBLIC_REQUIRE_EMAIL_VERIFICATION",
+          "default": "false",
+          "preset": true
+        },
+        {
+          "name": "DB_TYPE",
+          "default": "pglite",
+          "preset": true
+        },
+        {
+          "name": "PGLITE_DB_PATH",
+          "default": "/app/localdata/pglite",
+          "preset": true
+        },
+        {
+          "name": "DORY_LOCAL_FILES_STORAGE_DIR",
+          "default": "/app/localdata/local-files",
+          "preset": true
+        }
+      ],
+      "note": "Fill in all three fields before deploying. Registration is open without email verification. Restrict access to trusted users and use HTTPS for remote access. Dory stores its own data in embedded PGlite. Run one instance per volume and back up the <code>/app/localdata</code> volume and both secrets securely. Reuse them when replacing the container."
     }
   ]
 }
