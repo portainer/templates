@@ -1887,7 +1887,7 @@
       ],
       "platform": "linux",
       "logo": "https://raw.githubusercontent.com/libredb/libredb-studio/main/public/logo.svg",
-      "image": "ghcr.io/libredb/libredb-studio:0.17.0",
+      "image": "ghcr.io/libredb/libredb-studio:2.9.0",
       "ports": [
         "3000/tcp"
       ],
